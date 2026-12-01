@@ -1,0 +1,11 @@
+root = true
+
+# [*]
+# indent_size = 2
+
+[*.lua]
+indent_style = space
+indent_size = 4
+
+# [*.{lua,py}]
+# indent_style = tab

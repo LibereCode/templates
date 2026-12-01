@@ -1,0 +1,2 @@
+-- NOTE: Optionally have autoloading stuff:
+-- require("<pluginName>").setup()

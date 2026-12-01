@@ -1,0 +1,14 @@
+// A basic example config
+// https://luals.github.io/wiki/configuration/#client-configuration
+{
+    "$schema": "https://raw.githubusercontent.com/LuaLS/vscode-lua/master/setting/schema.json",
+    "workspace": {
+        // "library": ["path/to/library/directory"], //!TODO: CHANGE ME
+    },
+    "runtime": {
+        "version": "Lua 5.4", // example "LuaJIT"
+    },
+    "hint": {
+        "enable": false,
+    },
+}

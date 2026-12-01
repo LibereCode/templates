@@ -18,9 +18,10 @@ nix flake init --template github:LibereCode/templates#some_template
 Can also print available templates (and other outputs) through:
 
 ```sh
-#: all outputs in ugly json
+#: all outputs and reset fetch
+nix flake show github:LibereCode/templates --reset
+#: all outputs in ugly json (`--pretty` is default)
 nix flake show github:LibereCode/templates --json --no-pretty
-#:
 
 #: For more info:
 tldr nix-flake-show

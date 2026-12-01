@@ -9,6 +9,6 @@
 
   imports = [
     ./package.nix
-    ./templates/default.nix
+    ./templates
   ];
 }

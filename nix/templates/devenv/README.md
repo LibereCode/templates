@@ -11,6 +11,9 @@ A minimal template including the basics, with **devenv.nix** added.
 - Devenv
   - [devenv config](./devenv.nix)
   - [devenv lock](./devenv.yaml)
+- Neovim
+  - [exrc](./.nvim.lua)
+  - [runtime directory](./.nvim)
 
 ## LICENSE
 

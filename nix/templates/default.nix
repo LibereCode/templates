@@ -12,5 +12,10 @@
       path = ./devenv;
       description = "Like `templates.minimal`, but with **devenv.nix**.";
     };
+
+    rust = {
+      path = ./rust;
+      description = "Like `templates.minimal`, but with **devenv.nix**.";
+    };
   };
 }

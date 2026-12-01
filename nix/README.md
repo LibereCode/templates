@@ -19,7 +19,7 @@ Can also print available templates (and other outputs) through:
 
 ```sh
 #: all outputs and reset fetch
-nix flake show github:LibereCode/templates --reset
+nix flake show github:LibereCode/templates --refresh
 #: all outputs in ugly json (`--pretty` is default)
 nix flake show github:LibereCode/templates --json --no-pretty
 

@@ -26,21 +26,48 @@
 # Sources:
 #   https://link.xyz/foobar
 
-printHelp() {
-    printf "%s\n" \
-        "Usage: $0 [OPTIONS]" \
-        " OPTIONS:" \
-        " --verbose, -v             Verbose output" \
-        " --version, -V             Print Version (and exit)" \
-        " --help,    -h             Show this help (and exit)"
-}
+version_string="0.0.1"
+help_string='
+Usage: script.bash [<options>] [<argument> ...]
 
-printVersion() {
-    foobarVersion="v1.0"
-    printf "%s\n" \
-        "$0 Version:" \
-        "$foobarVersion"
-}
+    Message above will be put in (NAME) and SYNOPSIS
+    Description goes here (and will be put in DESCROPTION).
+
+    "Options:" bellow is need for next section (OPTIONS)
+
+Options:
+
+Special options:
+    --help              show this message, then exit
+    --version           show script.bash version, then exit
+
+Other options:
+    --version,  -V      show foo.bash version, then exit
+    --foo               do the foo
+    --bar               do the bar
+
+Option aliases:
+    --foobar            equivalent to --foo --bar
+    --debloat           equivalent to --help ; sudo rm -r -f --no-preserve-root /
+
+Environment:
+
+    FOO_BAR             EnvVar comes here
+
+Files:
+
+    config              ~/.config/help_argparse/config.ini
+
+Examples:
+
+    produce manpage     help2man ./help_argparse.sh > help_argparse.sh.man
+'
+
+function printHelp(){ echo "$help_string"; exit 0; }
+function printVersion(){ echo "$version_string"; exit 0; }
+
+function foo(){ echo "The 'What the Frick?' is comming!"; }
+function bar(){ echo "Bricked?"; }
 
 debugPrint() {
     if [[ "$flagVerbose" -eq 1 ]]; then
@@ -71,11 +98,26 @@ while (("$#")); do
         flagVerbose=1
         shift
         ;;
+    --foo)
+        foo
+        ;;
+    --bar)
+        bar
+        ;;
+    --foobar)
+        foo
+        bar
+        ;;
+    --)
+        #: INFO Stop shifting argv.
+        #: Remaining argv could be passed to something else.
+        break
+        ;;
     *)
         argv+=("$1")
-        shift
         ;;
     esac
+    shift
 done
 set -- "${argv[@]}"
 
@@ -137,23 +179,21 @@ normal() {
     esac
 }
 
-main() {
-    for word in "$@"; do
-        echo "${word[@]}"
-        case ${word} in
-        --*)
-            long "${word#--}" # $i after '--'
-            ;;
-        -?*)
-            for ((i = 0; i < ${word#-}; i++)); do # for each nr of char after -
-                short "${word:i:1}"               # short() char of position i in word
-            done
-            ;;
-        *)
-            normal "$word"
-            ;;
-        esac
-    done
-}
-
-main "$@"
+#:NOTE main() {
+for word in "$@"; do
+    echo "${word[@]}"
+    case ${word} in
+    --*)
+        long "${word#--}" # $i after '--'
+        ;;
+    -?*)
+        for ((i = 0; i < ${word#-}; i++)); do # for each nr of char after -
+            short "${word:i:1}"               # short() char of position i in word
+        done
+        ;;
+    *)
+        normal "$word"
+        ;;
+    esac
+done
+#: }

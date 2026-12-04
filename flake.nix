@@ -24,7 +24,7 @@
       }
       {
         imports = [
-          ./nix/parts.nix
+          # ./nix/parts.nix
         ];
       };
 }
